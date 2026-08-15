@@ -1,0 +1,64 @@
+{
+	"name": "sheetscript",
+	"version": "0.0.0",
+	"description": "The Excel formula language as data — a hand-written lexer, Pratt parser and canonical serializer with typed ASTs, positioned errors, and a guaranteed parse/serialize round trip.",
+	"type": "module",
+	"license": "MIT",
+	"author": "joaquimserafim (https://github.com/joaquimserafim)",
+	"homepage": "https://github.com/joaquimserafim/sheetscript#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/joaquimserafim/sheetscript.git"
+	},
+	"bugs": {
+		"url": "https://github.com/joaquimserafim/sheetscript/issues"
+	},
+	"keywords": [
+		"excel",
+		"formula",
+		"parser",
+		"lexer",
+		"ast",
+		"spreadsheet",
+		"xlsx",
+		"pratt"
+	],
+	"engines": {
+		"node": ">=24"
+	},
+	"packageManager": "pnpm@11.9.0",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": [
+		"dist"
+	],
+	"sideEffects": false,
+	"scripts": {
+		"build": "tsup",
+		"prepack": "tsup",
+		"typecheck": "tsc -p tsconfig.json",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"check": "biome check .",
+		"check:fix": "biome check --write .",
+		"format": "biome format --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.5.3",
+		"@types/node": "^24.13.3",
+		"tsup": "^8.5.1",
+		"typescript": "^5.9.3",
+		"vitest": "^3.2.7"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
